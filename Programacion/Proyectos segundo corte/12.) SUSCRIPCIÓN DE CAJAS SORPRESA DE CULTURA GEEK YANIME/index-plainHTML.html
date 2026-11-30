@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suscripción de cajas - HTML Plano</title>
+</head>
+<body>
+  <section id="body">
+    <h2>Suscripción de Cajas Sorpresa Geek y Anime (HTML Plano)</h2>
+    <button type="button" id="body_btNuevaSuscripcion">Nueva suscripción</button>
+    <hr />
+    <pre id="body_reporte">Ingreso total por suscripciones: $0.00
+Promedio de valor comercial entregado: $0.00</pre>
+  </section>
+
+  <section id="suscripcion" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 340px;">
+    <h3>Registrar suscripción</h3>
+    <form id="suscripcion_form">
+      <div>
+        <label>Nombre del suscriptor:
+          <input type="text" id="suscripcion_inNombre" required />
+        </label>
+      </div>
+      <div>
+        <label>Peso base del paquete (kg):
+          <input type="number" id="suscripcion_inPeso" min="0" step="any" required />
+        </label>
+      </div>
+      <div>
+        <label>Tipo de caja:
+          <select id="suscripcion_inTipo">
+            <option value="Estándar">Estándar mensual</option>
+            <option value="Edición Coleccionista">Edición Coleccionista</option>
+            <option value="Manga & Snacks Japoneses">Manga &amp; Snacks Japoneses</option>
+          </select>
+        </label>
+      </div>
+      <div id="suscripcion_grupoAntiguedad" hidden>
+        <label><input type="checkbox" id="suscripcion_inMasDeSeisMeses" /> Tiene más de 6 meses de antigüedad (descuento del 15%)</label>
+      </div>
+      <div id="suscripcion_grupoVegana" hidden>
+        <label><input type="checkbox" id="suscripcion_inVegana" /> Opción sin alérgenos/vegana (+$3.00)</label>
+      </div>
+      <br />
+      <button type="button" id="suscripcion_btCancelar">Cancelar</button>
+      <button type="submit">Aceptar</button>
+    </form>
+  </section>
+
+  <script type="module">
+    import CModulo from "./dist/controllers/cModulo.js";
+    import CSuscripcion from "./dist/controllers/cSuscripcion.js";
+    import VModuloPlain from "./dist/views/vModuloPlain.js";
+    import VSuscripcionPlain from "./dist/views/vSuscripcionPlain.js";
+
+    const vistaModulo = new VModuloPlain();
+    const vistaSuscripcion = new VSuscripcionPlain();
+    const controladorSuscripcion = new CSuscripcion(vistaSuscripcion);
+    new CModulo(vistaModulo, controladorSuscripcion);
+  </script>
+</body>
+</html>

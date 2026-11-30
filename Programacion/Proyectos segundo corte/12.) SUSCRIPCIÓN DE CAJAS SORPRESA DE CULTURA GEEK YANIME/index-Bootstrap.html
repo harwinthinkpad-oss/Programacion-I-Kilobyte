@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suscripción de cajas - Bootstrap</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+  <main class="container mt-5">
+    <h2>Suscripción de Cajas Sorpresa Geek y Anime</h2>
+    <button type="button" class="btn btn-primary" id="body_btNuevaSuscripcion">Nueva suscripción</button>
+    <hr />
+    <h3>Suscripciones registradas</h3>
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Suscriptor</th><th>Tipo de caja</th><th>Peso base</th>
+            <th>Condición especial</th><th>Paga</th><th>Valor contenido</th>
+          </tr>
+        </thead>
+        <tbody id="body_suscripciones"></tbody>
+      </table>
+    </div>
+    <div class="alert alert-info">
+      <p class="mb-1">Ingreso total por suscripciones: <strong id="body_lblIngreso">$0.00</strong></p>
+      <p class="mb-0">Promedio de valor comercial entregado: <strong id="body_lblPromedio">$0.00</strong></p>
+    </div>
+  </main>
+
+  <div class="modal fade" id="suscripcion" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="suscripcion_form">
+          <div class="modal-header">
+            <h5 class="modal-title">Registrar suscripción</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <label class="form-label" for="suscripcion_inNombre">Nombre del suscriptor:</label>
+            <input type="text" class="form-control mb-3" id="suscripcion_inNombre" required />
+            <label class="form-label" for="suscripcion_inPeso">Peso base del paquete (kg):</label>
+            <input type="number" class="form-control mb-3" id="suscripcion_inPeso" min="0" step="any" required />
+            <label class="form-label" for="suscripcion_inTipo">Tipo de caja:</label>
+            <select class="form-select mb-3" id="suscripcion_inTipo">
+              <option value="Estándar">Estándar mensual</option>
+              <option value="Edición Coleccionista">Edición Coleccionista</option>
+              <option value="Manga & Snacks Japoneses">Manga &amp; Snacks Japoneses</option>
+            </select>
+            <div class="mb-3" id="suscripcion_grupoAntiguedad" hidden>
+              <input class="form-check-input" type="checkbox" id="suscripcion_inMasDeSeisMeses" />
+              <label class="form-check-label" for="suscripcion_inMasDeSeisMeses">Tiene más de 6 meses de antigüedad (descuento del 15%)</label>
+            </div>
+            <div class="form-check mb-3" id="suscripcion_grupoVegana" hidden>
+              <input class="form-check-input" type="checkbox" id="suscripcion_inVegana" />
+              <label class="form-check-label" for="suscripcion_inVegana">Opción sin alérgenos/vegana (+$3.00)</label>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="suscripcion_btCancelar" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-success">Aceptar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import CModulo from "./dist/controllers/cModulo.js";
+    import CSuscripcion from "./dist/controllers/cSuscripcion.js";
+    import VModuloBootstrap from "./dist/views/vModuloBootstrap.js";
+    import VSuscripcionBootstrap from "./dist/views/vSuscripcionBootstrap.js";
+
+    const vistaModulo = new VModuloBootstrap();
+    const vistaSuscripcion = new VSuscripcionBootstrap();
+    const controladorSuscripcion = new CSuscripcion(vistaSuscripcion);
+    new CModulo(vistaModulo, controladorSuscripcion);
+  </script>
+</body>
+</html>
