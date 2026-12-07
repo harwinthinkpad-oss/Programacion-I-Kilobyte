@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Lab - HTML Plano</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.4; }
+    #formularioOrden { margin-top: 20px; border: 1.5px solid #0d6efd; padding: 15px; width: 380px; border-radius: 6px; background: #fdfefe; }
+    #body_listaOrdenes { margin: 12px 0; border: 1px solid #ddd; padding: 10px; border-radius: 4px; min-height: 50px; font-family: Consolas, monospace; }
+    #resumen { margin-top: 15px; border: 1.5px solid #333; padding: 12px; background: #f9f9f9; border-radius: 6px; }
+    label { display: block; margin: 8px 0 3px; font-weight: bold; font-size: 13px; }
+    input[type="text"], input[type="number"], select { width: 100%; padding: 6px; box-sizing: border-box; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+    button { margin: 6px 3px; padding: 7px 16px; cursor: pointer; font-weight: bold; }
+  </style>
+</head>
+
+<body>
+
+  <section id="body">
+    <h2>Personalización de Sneakers y Ropa (HTML Plano)</h2>
+    <button id="body_btNuevaOrden">+ Nueva Orden</button>
+    <hr>
+
+    <h4>Órdenes Procesadas:</h4>
+    <div id="body_listaOrdenes">
+    </div>
+
+    <div id="resumen">
+      <h3> Resumen Consolidado</h3>
+      Total facturado por el taller: <strong id="body_lblTotalFacturado">$0.00</strong><br>
+      Promedio en trabajos especializados: <strong id="body_lblPromedioEspecializados">$0.00</strong><br>
+      Orden con mayor tiempo de curado: <strong id="body_lblOrdenMayorCurado">—</strong>
+    </div>
+  </section>
+
+  <section id="formularioOrden" hidden>
+    <h4> Registrar Orden</h4>
+
+    <label>Orden:
+      <input type="text" id="ord_inCodigo" placeholder="Ej: C01">
+    </label>
+
+    <label>Insumos:
+      <input type="number" id="ord_inInsumos" placeholder="Ej: 8" min="0.01" step="0.01">
+    </label>
+
+    <label>Tipo:
+      <select id="ord_selTipo">
+        <option value="Sneakers">Sneakers</option>
+        <option value="Chaqueta">Chaqueta</option>
+        <option value="Estándar">Estándar</option>
+      </select>
+    </label>
+
+    <div id="ord_rowCoberturaTotal">
+      <label>Cobertura total:
+        <select id="ord_selCoberturaTotal">
+          <option value="No">No</option>
+          <option value="Si">Si</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="ord_rowParches" hidden>
+      <label>Parches:
+        <input type="number" id="ord_inParches" placeholder="Ej: 3" min="0" step="1" value="0">
+      </label>
+    </div>
+
+    <br>
+    <button id="ord_btCancelar">Cancelar</button>
+    <button id="ord_btAceptar" style="background:#0d6efd; color:white; border:none; border-radius:4px;">Registrar</button>
+  </section>
+
+  <script type="module">
+    import CTaller from "./dist/controllers/CTaller.js";
+    import COrden from "./dist/controllers/COrden.js";
+
+    import VTallerPlain from "./dist/views/VTallerPlain.js";
+    import VOrdenPlain from "./dist/views/VOrdenPlain.js";
+
+    const vistaTaller = new VTallerPlain();
+    const vistaOrden = new VOrdenPlain();
+
+    const controladorOrden = new COrden(vistaOrden);
+    new CTaller(vistaTaller, controladorOrden);
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Lab - Bootstrap</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .card-resumen {
+      background-color: #f8fafc;
+      border-left: 4px solid #0d6efd;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="app-bootstrap" class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h2 class="mb-1 text-primary"> Custom Lab (Personalización de Sneakers y Ropa)</h2>
+        <p class="text-muted mb-0">Registro de Órdenes, Facturación y Curado Térmico</p>
+      </div>
+      <button type="button" class="btn btn-primary px-4 py-2" id="body_btNuevaOrden">
+        + Nueva Orden
+      </button>
+    </div>
+    <hr>
+
+    <div class="card shadow-sm mb-4">
+      <div class="card-header bg-dark text-white fw-bold d-flex justify-content-between align-items-center">
+        <span> Órdenes de Taller Procesadas</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover table-striped align-middle mb-0">
+          <thead class="table-secondary">
+            <tr>
+              <th>Orden</th>
+              <th>Tipo</th>
+              <th class="text-end">Insumos</th>
+              <th>Detalle</th>
+              <th class="text-end">Precio</th>
+              <th class="text-end">Curado (h)</th>
+            </tr>
+          </thead>
+          <tbody id="body_tbOrdenes">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card card-resumen shadow-sm">
+      <div class="card-header bg-white fw-bold text-dark border-bottom">
+         Resumen Consolidado del Taller (Clase Mayor: MTaller)
+      </div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="p-3 border rounded bg-white">
+              <span class="text-muted d-block small">Total facturado por el taller:</span>
+              <span id="body_lblTotalFacturado" class="fs-5 fw-bold text-success">$0.00</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-3 border rounded bg-white">
+              <span class="text-muted d-block small">Promedio en trabajos especializados:</span>
+              <span id="body_lblPromedioEspecializados" class="fs-5 fw-bold text-primary">$0.00</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-3 border rounded bg-white">
+              <span class="text-muted d-block small">Orden con mayor tiempo de curado:</span>
+              <span id="body_lblOrdenMayorCurado" class="fs-5 fw-bold text-warning-emphasis">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalOrden" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title"> Registrar Orden</h5>
+        </div>
+        <div class="modal-body">
+
+          <div class="mb-3">
+            <label class="form-label fw-bold" for="ord_inCodigo">Orden:</label>
+            <input type="text" class="form-control" id="ord_inCodigo" placeholder="Ej: C01">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold" for="ord_inInsumos">Insumos:</label>
+            <input type="number" class="form-control" id="ord_inInsumos" placeholder="Ej: 8" min="0.01" step="0.01">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold" for="ord_selTipo">Tipo:</label>
+            <select class="form-select" id="ord_selTipo">
+              <option value="Sneakers">Sneakers</option>
+              <option value="Chaqueta">Chaqueta</option>
+              <option value="Estándar">Estándar</option>
+            </select>
+          </div>
+
+          <div class="mb-3" id="ord_rowCoberturaTotal">
+            <label class="form-label fw-bold" for="ord_selCoberturaTotal">Cobertura total:</label>
+            <select class="form-select" id="ord_selCoberturaTotal">
+              <option value="No">No</option>
+              <option value="Si">Si</option>
+            </select>
+          </div>
+
+          <div class="mb-3" id="ord_rowParches" hidden>
+            <label class="form-label fw-bold" for="ord_inParches">Parches:</label>
+            <input type="number" class="form-control" id="ord_inParches" placeholder="Ej: 3" min="0" step="1" value="0">
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="ord_btCancelar">Cancelar</button>
+          <button type="button" class="btn btn-success px-4" id="ord_btAceptar">Registrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script type="module">
+    import CTaller from "./dist/controllers/CTaller.js";
+    import COrden from "./dist/controllers/COrden.js";
+
+    import VTallerBootstrap from "./dist/views/VTallerBootstrap.js";
+    import VOrdenBootstrap from "./dist/views/VOrdenBootstrap.js";
+
+    const vistaTaller = new VTallerBootstrap();
+    const vistaOrden = new VOrdenBootstrap();
+
+    const controladorOrden = new COrden(vistaOrden);
+    new CTaller(vistaTaller, controladorOrden);
+  </script>
+</body>
+
+</html>
