@@ -21,4 +21,16 @@ export default class MMusculacion extends MAfiliado {
     set ModalidadTrimestral(ModalidadTrimestral: boolean) {
         this._ModalidadTrimestral = ModalidadTrimestral;
     }
+    recargoEvalNutricional(): number {
+        if (this._EvalNutricional === true) {
+            return this.matriculabase + 10;
+        }
+        return this.matriculabase;
+    }
+    descTrimestralAdelantado(): number {
+        if (this.ModalidadTrimestral === true) {
+            return this.recargoEvalNutricional() * 0.10;
+        }
+        return this.recargoEvalNutricional();
+    }
 }
