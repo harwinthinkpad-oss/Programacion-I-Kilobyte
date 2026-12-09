@@ -32,4 +32,5 @@ export default class MCrossfit extends MAfiliado {
         }
         return this.matriculabase;
     }
+    
 }

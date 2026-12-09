@@ -35,5 +35,7 @@ export default class MAfiliado {
         get matriculabase(): number{
             return this._matriculabase;
         }
-
+        cuotaMensual(): number{
+            return this.matriculabase;
+        }
     }
